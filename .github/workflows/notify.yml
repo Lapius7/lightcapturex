@@ -15,6 +15,9 @@ jobs:
     if: >-
       (
         (github.event_name == 'issues' || github.event_name == 'pull_request_target') &&
+        github.event.issue.title != 'Dependency Dashboard' &&
+        !startsWith(github.event.pull_request.head.ref, 'renovate/') &&
+        !startsWith(github.event.pull_request.head.ref, 'dependabot/') &&
         github.actor != 'dependabot[bot]' &&
         github.actor != 'dependabot-preview[bot]' &&
         github.actor != 'renovate[bot]' &&
