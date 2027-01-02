@@ -15,13 +15,20 @@ jobs:
     if: >-
       (
         (github.event_name == 'issues' || github.event_name == 'pull_request_target') &&
-        github.actor != 'Lapius7' &&
-        !endsWith(github.actor, '[bot]') &&
-        github.event.sender.type != 'Bot'
+        github.actor != 'dependabot[bot]' &&
+        github.actor != 'dependabot-preview[bot]' &&
+        github.actor != 'renovate[bot]' &&
+        github.actor != 'renovate-bot' &&
+        github.actor != 'snyk-bot' &&
+        github.actor != 'pnpm-bot' &&
+        github.actor != 'greenkeeper[bot]' &&
+        github.actor != 'pyup-bot' &&
+        github.actor != 'mend-bolt-for-github[bot]' &&
+        github.actor != 'whitesource-bolt-for-github[bot]'
       ) || (
         github.event_name == 'issue_comment' &&
         github.event.comment.user.login == 'Lapius7' &&
-        startsWith(github.event.comment.body, '/forcesummary')
+        startsWith(github.event.comment.body, '/')
       )
     runs-on: ubuntu-latest
     timeout-minutes: 5
